@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi Window Launcher</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="launcher" aria-labelledby="page-title">
+        <div class="eyebrow">Multi Window Launcher</div>
+        <h1 id="page-title">Open one URL in many windows</h1>
+        <p class="intro">
+          Paste a video or website URL, choose a count, and launch it in
+          multiple embedded windows on this page.
+        </p>
+
+        <form id="launcher-form" novalidate>
+          <label for="url-input">URL</label>
+          <div class="url-field">
+            <input
+              id="url-input"
+              name="url"
+              type="url"
+              inputmode="url"
+              placeholder="https://www.youtube.com/watch?v=..."
+              autocomplete="url"
+              required
+            />
+          </div>
+          <p id="url-error" class="error" role="alert" aria-live="polite"></p>
+
+          <fieldset>
+            <legend>Number of windows</legend>
+            <div class="counts" role="radiogroup" aria-label="Number of windows">
+              <label>
+                <input type="radio" name="count" value="10" checked />
+                <span>10</span>
+              </label>
+              <label>
+                <input type="radio" name="count" value="20" />
+                <span>20</span>
+              </label>
+              <label>
+                <input type="radio" name="count" value="50" />
+                <span>50</span>
+              </label>
+              <label>
+                <input type="radio" name="count" value="100" />
+                <span>100</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="size-controls">
+            <legend>Window size</legend>
+
+            <div class="range-control">
+              <div class="range-label">
+                <label for="width-range">Width</label>
+                <output id="width-value" for="width-range">320 px</output>
+              </div>
+              <input
+                id="width-range"
+                name="width"
+                type="range"
+                min="200"
+                max="800"
+                step="10"
+                value="320"
+              />
+            </div>
+
+            <div class="range-control">
+              <div class="range-label">
+                <label for="height-range">Height</label>
+                <output id="height-value" for="height-range">180 px</output>
+              </div>
+              <input
+                id="height-range"
+                name="height"
+                type="range"
+                min="120"
+                max="500"
+                step="10"
+                value="180"
+              />
+            </div>
+          </fieldset>
+
+          <button id="launch-button" type="submit">Generate windows</button>
+        </form>
+
+        <p id="status" class="status" aria-live="polite"></p>
+
+        <aside class="notice">
+          <strong>Embedding notice</strong>
+          <p>
+            YouTube videos load through YouTube's privacy-enhanced embed.
+            Other websites use the local proxy to remove frame-blocking
+            headers. Some sites may still block embedding through scripts,
+            login requirements, or other protections.
+          </p>
+        </aside>
+      </section>
+
+      <section id="windows-section" class="windows-section" hidden>
+        <div class="windows-header">
+          <div>
+            <div class="eyebrow">Generated windows</div>
+            <h2 id="windows-title">Windows</h2>
+          </div>
+          <button id="clear-button" type="button">Clear all</button>
+        </div>
+        <div id="windows-grid" class="windows-grid"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
